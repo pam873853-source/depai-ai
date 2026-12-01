@@ -1,0 +1,28 @@
+# Jalankan: docker compose up -d --build
+# Database: gunakan Neon (isi DATABASE_URL di .env). Untuk lokal tanpa Neon, aktifkan service "db" di bawah.
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      EMBEDDED_WORKER: "false"
+    ports: ["8000:8000"]
+    volumes: ["depai_storage:/srv/depai/storage"]
+    restart: unless-stopped
+
+  worker:
+    build: .
+    env_file: .env
+    command: ["python", "-m", "app.worker"]
+    volumes: ["depai_storage:/srv/depai/storage"]
+    restart: unless-stopped
+
+  # db:
+  #   image: postgres:16
+  #   environment: { POSTGRES_PASSWORD: depai, POSTGRES_DB: depai }
+  #   ports: ["5432:5432"]
+  #   volumes: ["pgdata:/var/lib/postgresql/data"]
+
+volumes:
+  depai_storage:
+  # pgdata:

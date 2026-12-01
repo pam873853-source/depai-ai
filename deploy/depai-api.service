@@ -1,0 +1,17 @@
+[Unit]
+Description=DEPAI AI API (FastAPI/uvicorn)
+After=network.target
+
+[Service]
+User=depai
+WorkingDirectory=/opt/depai-ai/backend
+EnvironmentFile=/opt/depai-ai/.env
+Environment=EMBEDDED_WORKER=false
+ExecStart=/opt/depai-ai/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2 --proxy-headers
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

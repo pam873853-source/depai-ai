@@ -1,0 +1,13 @@
+{
+  "name": "depai-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "DEPAI AI — One AI. Unlimited Possibilities. Frontend statis (HTML/CSS/JS) + backend FastAPI.",
+  "scripts": {
+    "dev": "cd backend && uvicorn app.main:app --reload --port 8000",
+    "worker": "cd backend && python -m app.worker",
+    "check:js": "for f in frontend/js/*.js; do node --check \"$f\" || exit 1; done",
+    "test": "cd backend && python tests/test_integration.py"
+  },
+  "engines": { "node": ">=18" }
+}

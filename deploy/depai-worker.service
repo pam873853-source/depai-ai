@@ -1,0 +1,16 @@
+[Unit]
+Description=DEPAI AI background worker (Project Builder / ZIP editor / Scraper jobs)
+After=network.target
+
+[Service]
+User=depai
+WorkingDirectory=/opt/depai-ai/backend
+EnvironmentFile=/opt/depai-ai/.env
+ExecStart=/opt/depai-ai/.venv/bin/python -m app.worker
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
